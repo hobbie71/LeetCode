@@ -1,29 +1,19 @@
 function subdomainVisits(cpdomains: string[]): string[] {
-    const map: Map<string, number> = new Map()
+    const counts: Map<string, number> = new Map()
 
-    for (let cpdomain of cpdomains) {
-        const [numVisits, fullDomain] = cpdomain.split(" ")
-        const domains: string[] = fullDomain.split(".")
+    for (const cpdomain of cpdomains) {
+        const [countStr, domain] = cpdomain.split(" ")
+        const parts: string[] = domain.split(".")
 
-        for (let i = 0; i < domains.length; i++) {
-            const domain = domains[i]
-            const completedDomain: string = domains.slice(i, domains.length).join(".")
+        for (let i = 0; i < parts.length; i++) {
+            const subdomain = parts.slice(i, parts.length).join(".")
 
-            if (map.has(completedDomain)) {
-                map.set(completedDomain, map.get(completedDomain) + Number(numVisits))
-            } else {
-                map.set(completedDomain, Number(numVisits))
-            }
+            counts.set(
+                subdomain, 
+                (counts.get(subdomain) ?? 0) + Number(countStr)
+            )
         }
     }
 
-    // Generate output
-
-    const output: string[] = []
-
-    for (let [key, value] of map) {
-        output.push(`${value} ${key}`)
-    }
-
-    return output
+    return [...counts].map(([subdomain, count]) => `${count} ${subdomain}`)
 };
