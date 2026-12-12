@@ -1,15 +1,15 @@
 function groupAnagrams(strs: string[]): string[][] {
-    const hash: Map<string, string[]> = new Map();
+    const anagramsMap: Map<string, string[]> = new Map()
 
     for (const str of strs) {
-        const sorted: string = str.split("").sort().join();
+        const sortedStr: string = str.split("").sort((a, b) => a.localeCompare(b)).join("")
 
-        if (!hash.has(sorted)) {
-            hash.set(sorted, []);
+        if (anagramsMap.has(sortedStr)) {
+            anagramsMap.get(sortedStr).push(str)
+        } else {
+            anagramsMap.set(sortedStr, [str])
         }
-
-        hash.get(sorted)!.push(str);
     }
 
-    return [...hash.values()];
+    return [...anagramsMap.values()]
 };
