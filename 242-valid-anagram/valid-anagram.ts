@@ -1,19 +1,16 @@
 function isAnagram(s: string, t: string): boolean {
-    if (s.length !== t.length) return false
+    const charCountMap: Map<string, number> = new Map()
 
-    const counter = {}
-
-    for (let char of s) {
-        counter[char] = counter[char] ? counter[char] += 1 : 1
+    for (const char of s) {
+        charCountMap.set(char, (charCountMap.get(char) || 0) + 1)
     }
 
-    for (let char of t) {
-        if (!counter[char] || counter[char] === 0) {
-            return false
-        }
+    for (const char of t) {
+        const count = charCountMap.get(char)
+        if (!count || count <= 0) return false
 
-        counter[char] -= 1
+        charCountMap.set(char, charCountMap.get(char) - 1)
     }
 
-    return true
+    return [...charCountMap.values()].every((num) => num === 0)
 };
