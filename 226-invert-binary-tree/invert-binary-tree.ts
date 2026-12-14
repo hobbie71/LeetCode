@@ -13,11 +13,14 @@
  */
 
 function invertTree(root: TreeNode | null): TreeNode | null {
-    if (root === null) return null;
+    if (!root) return null
 
-    [root.left, root.right] = [root.right, root.left];
-    invertTree(root.left);
-    invertTree(root.right);
+    const temp = root.left
+    root.left = root.right
+    root.right = temp
 
-    return root;
+    invertTree(root.left)
+    invertTree(root.right)
+
+    return root
 };
