@@ -1,9 +1,10 @@
 function containsDuplicate(nums: number[]): boolean {
-    const map = new Map<number, boolean>()
+    const numSet: Set<number> = new Set()
 
-    for (let num of nums) {
-        if (map.has(num)) return true
-        else map.set(num, true)
+    for (const num of nums) {
+        if ( numSet.has(num) ) return true
+
+        numSet.add(num)
     }
 
     return false
