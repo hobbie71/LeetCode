@@ -1,18 +1,17 @@
+const charMap: Map<string, string> = new Map([
+    ['(', ')'],
+    ['[', ']'],
+    ['{', '}']
+])
+
 function isValid(s: string): boolean {
     const stack: string[] = []
-    const brackets = {
-        "(": ")",
-        "{": "}",
-        "[": "]"
-    }
 
-    for (let i = 0; i < s.length; i++) {
-        const char = s[i]
-        const oppositeChar = brackets[char]
-        if (oppositeChar) {
-            stack.push(oppositeChar)
+    for (const char of s) {
+        if (charMap.has(char)) {
+            stack.push(charMap.get(char))
         } else {
-            if (stack.pop() !== char) return false
+            if (!stack.length || char !== stack.pop()) return false
         }
     }
 
