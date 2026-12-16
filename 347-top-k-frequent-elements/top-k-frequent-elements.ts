@@ -1,19 +1,9 @@
 function topKFrequent(nums: number[], k: number): number[] {
-    const count: Record<number, number> = {}
+    const numCountMap: Map<number, number> = new Map()
 
-    for (let num of nums) {
-        count[num] ? count[num] += 1 : count[num] = 1
+    for (const num of nums) {
+        numCountMap.set(num, (numCountMap.get(num) || 0) + 1)
     }
 
-    // Create output array
-    const output: number[] = []
-
-    const entries = Object.entries(count)
-    entries.sort((a, b) => b[1] - a[1])
-
-    for (let i = 0; i < k; i++) {
-        output.push(+entries[i][0])
-    }
-
-    return output
+    return [...numCountMap.entries()].sort((a, b) => b[1] - a[1]).map((entry) => entry[0]).slice(0, k)
 };
