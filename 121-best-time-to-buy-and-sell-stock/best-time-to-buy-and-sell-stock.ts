@@ -1,21 +1,18 @@
 function maxProfit(prices: number[]): number {
-    let maxProfit = 0
+    let largestSum = 0
 
-    let slow = 0
-    let fast = 1
+    let left = 0
+    let right = 0
 
-    while (fast < prices.length) {
-        const buyPrice = prices[slow]
-        const sellPrice = prices[fast]
+    while (right < prices.length) {
+        const priceLeft = prices[left]
+        const priceRight = prices[right]
 
-        if (sellPrice < buyPrice) {
-            slow = fast
-        } else {
-            maxProfit = Math.max(sellPrice - buyPrice, maxProfit)
-        }
+        if (priceRight < priceLeft) left = right
 
-        fast++
+        largestSum = Math.max(largestSum, priceRight - priceLeft)
+        right++
     }
 
-    return maxProfit
+    return largestSum
 };
